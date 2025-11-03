@@ -4,7 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Scanner;
+import java.awt.Graphics2D;
 
 public class Tasks {
     private static Path path = Paths.get("E:\\Random Side Projects\\Code\\Java\\School To-Do List\\src\\tasks.txt");
@@ -48,12 +48,12 @@ public class Tasks {
         }
     }
     public void paintToDo(Graphics2D g2d){//Prints the to do list in order + current date
-        System.out.println();
-        System.out.println("Current To-Do List:");
+        g2d.setColor(java.awt.Color.white);
+        g2d.drawString("Tony's Terrific To-Do List", 10, 20);
+        g2d.drawString("Today's Date: " + LocalDate.now().getMonthValue() + "/" + LocalDate.now().getDayOfMonth() + "/" + LocalDate.now().getYear(), 10, 40);
         ArrayUtils.traverseTasks(this.toDoList, (ToDo todo) -> {
-            System.out.println(todo.toString());
+            g2d.drawString(todo.toString(), 10, 60 + this.toDoList.indexOf(todo) * 20);
         });
-        System.out.println();
     }
     public void addToDo(String name, String dueDate){
         this.toDoList.add(new ToDo(name, dueDate, 0));

@@ -4,11 +4,14 @@ import java.awt.*;
 public class CustomPanel extends JPanel {
     int height;
     int width;
+    Tasks tasks;
     public CustomPanel(int width, int height){
         this.setFocusable(true);
         this.width = width;
         this.height = height;
-        this.setLayout(null);
+    }
+    public void addTasks(Tasks tasks){
+        this.tasks = tasks;
     }
     @Override
     protected void paintComponent(java.awt.Graphics g) {
@@ -17,5 +20,8 @@ public class CustomPanel extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         g2d.setColor(Color.BLUE);
         g2d.fillRect(0, 0, width, height);
+        if (tasks != null) {
+            tasks.paintToDo(g2d);
+        }
     }
 }
