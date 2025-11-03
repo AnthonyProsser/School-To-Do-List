@@ -1,7 +1,7 @@
 import java.time.LocalDate;
 
 public class ToDo {
-    private String name;
+    private final String name;
     private LocalDate dueDate;
     private int isPastDue; //0 = not past due, 1 = past due, >1 = multiple times past due (for future use)
     ToDo(String name, String dueDate, int isPastDue){

@@ -1,4 +1,3 @@
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Files;
@@ -10,7 +9,7 @@ import java.util.Scanner;
 public class Tasks {
     private static Path path = Paths.get("E:\\Random Side Projects\\Code\\Java\\School To-Do List\\src\\tasks.txt");
     public static String fileString = "";
-    ArrayList<ToDo> toDoList = new ArrayList<ToDo>();
+    ArrayList<ToDo> toDoList = new ArrayList<>();
 
     Tasks(){
         String[] fileLines;
@@ -26,11 +25,7 @@ public class Tasks {
             }
         }
         catch (IOException e) {
-            e.printStackTrace();
-            System.out.print("Enter a Valid .txt File Path --> ");
-            Scanner scanner1 = new Scanner(System.in);
-            String filePath = scanner1.nextLine();
-            path = Paths.get(filePath);
+            System.out.printf("File Not Found: Please create a file at %s%n", path.toString());
         }
 
     }
@@ -52,7 +47,7 @@ public class Tasks {
             toDoList.set(j+1, key);
         }
     }
-    public void printToDo(){//Prints the to do list in order + current date
+    public void paintToDo(Graphics2D g2d){//Prints the to do list in order + current date
         System.out.println();
         System.out.println("Current To-Do List:");
         ArrayUtils.traverseTasks(this.toDoList, (ToDo todo) -> {
@@ -81,7 +76,7 @@ public class Tasks {
             Files.writeString(path, fileString);
         }
         catch (IOException e){
-            e.printStackTrace();
+            System.out.printf("File Not Found: Please create a file at %s%n", path.toString());
         }
     }
     public static void createFileString(String toDoString){
@@ -132,7 +127,7 @@ public class Tasks {
         if (numOfMonths < 1 || numOfMonths > 12) {
             return "Invalid";
         }
-        int numOfDaysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        int[] numOfDaysInMonth = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         if(year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)){
             numOfDaysInMonth[1] = 29; //leap year
         }

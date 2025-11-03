@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import static com.sun.java.accessibility.util.AWTEventMonitor.addWindowListener;
 
 public class Main {
     static CustomPanel panel = new CustomPanel(400, 600);
@@ -22,7 +21,7 @@ public class Main {
         frame.add(panel);
         frame.setVisible(true);
 
-        Timer timer = new Timer(1000, repaint -> panel.repaint());
+        Timer timer = new Timer(1000, _ -> panel.repaint());
         timer.start();
     }
 
