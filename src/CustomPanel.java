@@ -1,0 +1,21 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class CustomPanel extends JPanel {
+    int height;
+    int width;
+    public CustomPanel(int width, int height){
+        this.setFocusable(true);
+        this.width = width;
+        this.height = height;
+        this.setLayout(null);
+    }
+    @Override
+    protected void paintComponent(java.awt.Graphics g) {
+        super.paintComponent(g);
+        // Custom drawing code can be added here
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setColor(Color.BLUE);
+        g2d.fillRect(0, 0, width, height);
+    }
+}
