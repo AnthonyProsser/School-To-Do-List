@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Tasks {
-    private static Path path = Paths.get("E:\\Random Side Projects\\Code\\Java\\School To-Do List\\src\\tasks.txt");
+    private static final Path path = Paths.get("E:\\Random Side Projects\\Code\\Java\\School To-Do List\\src\\tasks.txt");
     public static String fileString = "";
     ArrayList<ToDo> toDoList = new ArrayList<>();
 

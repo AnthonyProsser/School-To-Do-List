@@ -4,6 +4,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
+//Learn About Expression Lambdas
+
 public class Main {
     static CustomPanel panel = new CustomPanel(400, 600);
     static Color backgroundColor = new Color(34, 40, 49);
