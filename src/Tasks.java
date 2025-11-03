@@ -1,10 +1,10 @@
+import java.awt.*;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.awt.Graphics2D;
 
 public class Tasks {
     private static Path path = Paths.get("E:\\Random Side Projects\\Code\\Java\\School To-Do List\\src\\tasks.txt");
@@ -48,11 +48,18 @@ public class Tasks {
         }
     }
     public void paintToDo(Graphics2D g2d){//Prints the to do list in order + current date
-        g2d.setColor(java.awt.Color.white);
-        g2d.drawString("Tony's Terrific To-Do List", 10, 20);
-        g2d.drawString("Today's Date: " + LocalDate.now().getMonthValue() + "/" + LocalDate.now().getDayOfMonth() + "/" + LocalDate.now().getYear(), 10, 40);
+        g2d.setColor(Main.borderColor);
+        g2d.setFont(new Font("Arial", Font.PLAIN, 30));
+        g2d.drawString("Tony's Terrific To-Do List", 20, 30);
+        g2d.setFont(new Font("Arial", Font.PLAIN, 20));
+        g2d.drawString("Today's Date: " + LocalDate.now().getMonthValue() + "/" + LocalDate.now().getDayOfMonth() + "/" + LocalDate.now().getYear(), 75, 55);
+        g2d.setStroke(new BasicStroke(2));
+        g2d.drawLine(25,62,375,62);
+
+        g2d.setColor(Main.textColor);
+        g2d.setFont(new Font("Arial", Font.PLAIN, 18));
         ArrayUtils.traverseTasks(this.toDoList, (ToDo todo) -> {
-            g2d.drawString(todo.toString(), 10, 60 + this.toDoList.indexOf(todo) * 20);
+            g2d.drawString(todo.toString(), 10, 85 + this.toDoList.indexOf(todo) * 20);
         });
     }
     public void addToDo(String name, String dueDate){

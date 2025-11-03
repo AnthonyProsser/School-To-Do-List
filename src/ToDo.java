@@ -1,9 +1,11 @@
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class ToDo {
     private final String name;
     private LocalDate dueDate;
     private int isPastDue; //0 = not past due, 1 = past due, >1 = multiple times past due (for future use)
+    static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     ToDo(String name, String dueDate, int isPastDue){
         this.name = name;
         appendDate(dueDate);
@@ -43,7 +45,8 @@ public class ToDo {
         return string;
     }
     public String toFileString(){
-        return name + ";" + dueDate.getMonthValue() + "/" + dueDate.getDayOfMonth() + "/" + dueDate.getYear() + ";" + isPastDue + "\n";
+        String formattedDate = dueDate.format(formatter);
+        return formattedDate+ "\n";
     }
 
 }

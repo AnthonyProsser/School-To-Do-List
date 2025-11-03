@@ -18,7 +18,7 @@ public class CustomPanel extends JPanel {
         super.paintComponent(g);
         // Custom drawing code can be added here
         Graphics2D g2d = (Graphics2D) g;
-        g2d.setColor(Color.BLUE);
+        g2d.setColor(Main.backgroundColor);
         g2d.fillRect(0, 0, width, height);
         if (tasks != null) {
             tasks.paintToDo(g2d);
