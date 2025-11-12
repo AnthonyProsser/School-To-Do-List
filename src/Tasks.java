@@ -56,10 +56,16 @@ public class Tasks {
         g2d.setStroke(new BasicStroke(2));
         g2d.drawLine(25,62,375,62);
 
-        g2d.setColor(Main.textColor);
+
         g2d.setFont(new Font("Arial", Font.PLAIN, 18));
         ArrayUtils.traverseTasks(this.toDoList, (ToDo todo) -> {
-            g2d.drawString(todo.toString(), 10, 85 + this.toDoList.indexOf(todo) * 20);
+            g2d.setColor(Main.textColor);
+            int yOffset = this.toDoList.indexOf(todo) * 20;
+            g2d.drawString(todo.toString(), 10, 85 + yOffset);
+            g2d.drawLine(10,90 + this.toDoList.indexOf(todo) * 20, 375,90 + yOffset);
+            g2d.setColor(new Color(0xD95555));
+            g2d.drawLine(360,75+yOffset,370,85+yOffset);
+            g2d.drawLine(360,85+yOffset,370,75+yOffset);
         });
     }
     public void addToDo(String name, String dueDate){

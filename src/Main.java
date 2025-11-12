@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import java.awt.event.*;
 
 //Learn About Expression Lambdas
 
@@ -15,8 +13,9 @@ public class Main {
     public static void main(String[] args) {
         Tasks tasks = new Tasks();
 
-        JFrame frame = new JFrame("Custom Panel Example");
+        JFrame frame = new JFrame("School To-Do List");
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.setResizable(false);
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -28,6 +27,17 @@ public class Main {
         frame.setSize(400, 600);
 
         JTextField textField = new JTextField("Name, Date");
+        textField.addFocusListener(new FocusListener() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                textField.setText("");
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                textField.setText("Name, Date");
+            }
+        });
         textField.setPreferredSize(new Dimension(400, 50));
         textField.setFont(new Font("Arial", Font.PLAIN, 25));
         textField.setBackground(divisionColor);
