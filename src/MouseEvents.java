@@ -16,6 +16,7 @@ public class MouseEvents implements MouseListener {
             if (mouseY >= itemTop && mouseY <= itemBottom && mouseX >= 360 && mouseX <= 370){
                 tasks.toDoList.remove(i);
                 tasks.sortToDo();
+                Main.panel.repaint();
             }
         }
     }
