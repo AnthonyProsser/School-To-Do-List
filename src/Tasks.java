@@ -27,6 +27,7 @@ public class Tasks {
         catch (IOException e) {
             System.out.printf("File Not Found: Please create a file at %s%n", path.toString());
         }
+        this.sortToDo();
 
     }
     public void sortToDo(){
@@ -72,13 +73,8 @@ public class Tasks {
         this.toDoList.add(new ToDo(name, dueDate, 0));
         this.sortToDo();
     }
-    public void removeToDo(String name){
-        for (int i = 0; i < this.toDoList.size(); i++) {
-            if (this.toDoList.get(i).getName().equals(name)) {
-                this.toDoList.remove(i);
-                i = this.toDoList.size(); //exit loop
-            }
-        }
+    public void removeToDo(int index){
+        this.toDoList.remove(index);
         this.sortToDo();
     }
     public void saveToDos(){
@@ -94,14 +90,6 @@ public class Tasks {
     }
     public static void createFileString(String toDoString){
         fileString += toDoString;
-    }
-    public boolean nameAlreadyExists(String name){
-        for (ToDo todo : this.toDoList) {
-            if (todo.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     //Static Methods

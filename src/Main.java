@@ -75,11 +75,13 @@ public class Main {
                 }
 
                 tasks.addToDo(name, formattedDate);
-                textField.setText("");
                 panel.requestFocusInWindow();
             }
         };
         textField.addActionListener(enterAction);
+
+        MouseEvents mouseEvents = new MouseEvents(tasks);
+        panel.addMouseListener(mouseEvents);
 
         frame.add(panel);
         frame.setVisible(true);
